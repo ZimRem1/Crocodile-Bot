@@ -159,7 +159,8 @@ class GameService:
 
         return GameResult(
             text=GAME_TEXT,
-            success=True
+            success=True,
+            game_id=new_game_id
         )
 
     async def can_set_custom_word(

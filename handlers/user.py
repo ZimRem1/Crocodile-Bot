@@ -194,6 +194,14 @@ async def become_host_handler(
         await callback.answer(result.text, show_alert=True)
         return
 
+    assert callback.bot is not None
+    bot_info = await callback.bot.get_me()
+
     await callback.message.edit_reply_markup(reply_markup=None)
-    await callback.message.answer(result.text)
+
+    await callback.message.answer(
+        result.text,
+        reply_markup=word_menu(result.game_id, bot_info.username) # type: ignore
+    )
+
     await callback.answer()
