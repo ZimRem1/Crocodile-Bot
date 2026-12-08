@@ -12,14 +12,14 @@ from keyboards.lobby import start_menu
 from keyboards.game import word_menu
 from services.game_service import GameContext, GameService
 
-
 router = Router()
+
 
 @router.message(Command('start'), UserCheck())
 async def start_handler(
-    message: Message,
-    game_service: GameService,
-    state: FSMContext
+        message: Message,
+        game_service: GameService,
+        state: FSMContext
 ):
     if message.chat.type == "private":
         args = message.text.split(maxsplit=1)
@@ -54,7 +54,7 @@ async def start_handler(
 
         await message.answer(
             WELCOME_TEXT,
-            reply_markup=start_menu(bot_info.username)) # type: ignore
+            reply_markup=start_menu(bot_info.username))  # type: ignore
         return
 
     assert message.from_user is not None
@@ -80,15 +80,11 @@ async def start_handler(
             reply_markup=word_menu(game_id, bot_info.username))
 
 
-
-
-
-
 @router.message(CustomWord.waiting, F.text, F.chat.type == "private")
 async def custom_word_handler(
-    message: Message,
-    game_service: GameService,
-    state: FSMContext
+        message: Message,
+        game_service: GameService,
+        state: FSMContext
 ):
     if message.from_user is None or message.text is None:
         return
@@ -123,8 +119,8 @@ async def custom_word_handler(
 
 @router.callback_query(F.data.startswith('word:'), SplitCheck())
 async def word_handler(
-    callback: CallbackQuery,
-    game_service: GameService
+        callback: CallbackQuery,
+        game_service: GameService
 ):
     if not isinstance(callback.message, Message):
         return
@@ -152,8 +148,8 @@ async def word_handler(
 
 @router.message(F.text, F.chat.type.in_({"group", "supergroup"}))
 async def guess_word_handler(
-    message: Message,
-    game_service: GameService
+        message: Message,
+        game_service: GameService
 ):
     if message.from_user is None or message.text is None:
         return
@@ -174,8 +170,8 @@ async def guess_word_handler(
 
 @router.callback_query(F.data.startswith("become_host:"), SplitCheck())
 async def become_host_handler(
-    callback: CallbackQuery,
-    game_service: GameService
+        callback: CallbackQuery,
+        game_service: GameService
 ):
     if not isinstance(callback.message, Message):
         return
@@ -183,11 +179,17 @@ async def become_host_handler(
     assert callback.data is not None
     game_id = int(callback.data.split(":")[1])
 
+    host_name = (
+        f'<a href="tg://user?id={callback.from_user.id}">'
+        f'{html.escape(callback.from_user.first_name)}</a>'
+    )
+
     result = await game_service.become_host(
         game_id=game_id,
         chat_id=callback.message.chat.id,
         user_id=callback.from_user.id,
-        message_date=callback.message.date
+        message_date=callback.message.date,
+        host_name=host_name
     )
 
     if not result.success:
@@ -201,7 +203,7 @@ async def become_host_handler(
 
     await callback.message.answer(
         result.text,
-        reply_markup=word_menu(result.game_id, bot_info.username) # type: ignore
+        reply_markup=word_menu(result.game_id, bot_info.username)  # type: ignore
     )
 
     await callback.answer()

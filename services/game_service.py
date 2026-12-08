@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-
 from data.ru import BECOME_HOST_ERROR_TEXT, BECOME_HOST_GAME_NOT_FOUND_TEXT, BECOME_HOST_GAME_STARTED_TEXT, BECOME_HOST_WAIT_TEXT, BECOME_HOST_WRONG_CHAT_TEXT, CHANGE_WORD_ERROR_TEXT, FINISHED_GAME_TEXT, GAME_NOT_FOUND_TEXT, GAME_TEXT, NEW_WORD_TEXT, NOT_HOST_TEXT, UNKNOWN_ACTION_TEXT, WORD_TEXT, WRONG_CHAT_TEXT
 from database.repositories.games import GameRepository
 from services.timer_service import GameTimer
@@ -127,7 +126,8 @@ class GameService:
         game_id: int,
         chat_id: int,
         user_id: int,
-        message_date: datetime
+        message_date: datetime,
+        host_name: str
     ) -> GameResult:
         game = await self.db.get_game(game_id)
 
@@ -158,7 +158,7 @@ class GameService:
             return GameResult(text=BECOME_HOST_ERROR_TEXT)
 
         return GameResult(
-            text=GAME_TEXT,
+            text=GAME_TEXT.format(name=host_name),
             success=True,
             game_id=new_game_id
         )
