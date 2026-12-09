@@ -146,28 +146,6 @@ async def word_handler(
     await callback.answer(result.text, show_alert=True)
 
 
-@router.message(F.text, F.chat.type.in_({"group", "supergroup"}))
-async def guess_word_handler(
-        message: Message,
-        game_service: GameService
-):
-    if message.from_user is None or message.text is None:
-        return
-
-    result = await game_service.check_word(
-        chat_id=message.chat.id,
-        user_id=message.from_user.id,
-        full_name=message.from_user.full_name,
-        answer=message.text
-    )
-
-    if result:
-        await message.answer(
-            result.text,
-            reply_markup=become_host_kb(result.game_id)
-        )
-
-
 @router.callback_query(F.data.startswith("become_host:"), SplitCheck())
 async def become_host_handler(
         callback: CallbackQuery,
@@ -207,3 +185,39 @@ async def become_host_handler(
     )
 
     await callback.answer()
+
+
+@router.message(Command("stop"), UserCheck())
+async def stop_game_handler(
+    message: Message,
+    game_service: GameService
+):
+    assert message.from_user is not None
+    result = await game_service.stop_game(
+        chat_id=message.chat.id,
+        user_id=message.from_user.id
+    )
+
+    await message.answer(result.text)
+
+
+@router.message(F.text, F.chat.type.in_({"group", "supergroup"}))
+async def guess_word_handler(
+        message: Message,
+        game_service: GameService
+):
+    if message.from_user is None or message.text is None:
+        return
+
+    result = await game_service.check_word(
+        chat_id=message.chat.id,
+        user_id=message.from_user.id,
+        full_name=message.from_user.full_name,
+        answer=message.text
+    )
+
+    if result:
+        await message.answer(
+            result.text,
+            reply_markup=become_host_kb(result.game_id)
+        )

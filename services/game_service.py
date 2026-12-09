@@ -188,3 +188,23 @@ class GameService:
             host_id=user_id,
             word=word
         )
+
+    async def stop_game(self, chat_id: int, user_id: int) -> GameResult:
+        game = await self.db.get_active_game(chat_id)
+
+        if not game:
+            return GameResult(text="❌ Сейчас нет активной игры!")
+        stopped = await self.db.stop_game(
+            game_id=game["game_id"],
+            host_id=user_id
+        )
+
+        if not stopped:
+            return GameResult(text="❌ Не удалось остановить игру!")
+
+        self.timer.cancel_timer(game["game_id"])
+
+        return GameResult(
+            text="🛑 Ведущий остановил игру!",
+            success=True
+        )

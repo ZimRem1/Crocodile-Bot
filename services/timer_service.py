@@ -74,3 +74,9 @@ class GameTimer:
                 chat_id=game["chat_id"],
                 started_at=game["started_at"]
             )
+    def cancel_timer(self, game_id: int):
+        task = self.tasks.pop(game_id, None)
+
+        if task and not task.done():
+            task.cancel()
+            

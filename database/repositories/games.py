@@ -109,3 +109,17 @@ class GameRepository:
                 (word, game_id, host_id)
             ) as cursor:
                 return cursor.rowcount == 1
+
+    async def stop_game(self, game_id: int, host_id: int) -> bool:
+        async with self.db.transaction() as conn:
+            async with conn.execute(  # type: ignore
+                """
+                UPDATE games
+                SET status = 'stopped'
+                WHERE game_id = ?
+                AND host_id = ?
+                AND status = 'active'
+                """,
+                (game_id, host_id)
+            ) as cursor:
+                return cursor.rowcount == 1
