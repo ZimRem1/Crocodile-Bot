@@ -2,9 +2,11 @@ import asyncio
 from datetime import datetime, timezone
 
 from aiogram import Bot
+import html
 
 from data.ru import TIME_FINISHED_TEXT
 from database.repositories.games import GameRepository
+from keyboards.game import become_host_kb
 
 
 class GameTimer:
@@ -49,12 +51,15 @@ class GameTimer:
 
             expired = await self.repository.expire_game(game_id)
 
-
             if expired:
-                word = await self.repository.get_game(game_id)
+                game = await self.repository.get_game(game_id)
+
                 await self.bot.send_message(
                     chat_id,
-                    TIME_FINISHED_TEXT.format(word=word)
+                    TIME_FINISHED_TEXT.format(
+                        word=html.escape(game["word"]) # type: ignore
+                    ),
+                    reply_markup=become_host_kb(game_id)
                 )
 
         finally:
