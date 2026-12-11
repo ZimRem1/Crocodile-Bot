@@ -14,9 +14,6 @@ Players take turns explaining words while their teammates try to guess them befo
   <a href="https://github.com/ZimRem1/CrocodileBot/network/members">
     <img src="https://img.shields.io/github/forks/ZimRem1/CrocodileBot?style=for-the-badge&logo=github" alt="Forks">
   </a>
-  <a href="https://github.com/ZimRem1/CrocodileBot/releases">
-    <img src="https://img.shields.io/github/v/release/ZimRem1/CrocodileBot?style=for-the-badge&logo=github&label=release" alt="Release">
-  </a>
   <a href="https://t.me/CrocoGameRobot">
     <img src="https://img.shields.io/badge/Telegram-Play%20Now-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
   </a>
