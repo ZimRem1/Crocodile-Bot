@@ -6,11 +6,21 @@ A multiplayer word-guessing game for Telegram groups, inspired by the classic ga
 
 Players take turns explaining words while their teammates try to guess them before time runs out!
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python"/>
-&#x20; \<img src="[https://img.shields.io/badge/aiogram-3-26A5E4?style=for-the-badge&logo=telegram&logoColor=white](https://img.shields.io/badge/aiogram-3-26A5E4?style=for-the-badge\&logo=telegram\&logoColor=white)" alt="aiogram"/>
-&#x20; \<img src="[https://img.shields.io/badge/Database-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white](https://img.shields.io/badge/Database-SQLite-003B57?style=for-the-badge\&logo=sqlite\&logoColor=white)" alt="SQLite"/>
-\</p>
+
+<p align="center">
+  <a href="https://github.com/ZimRem1/CrocodileBot/stargazers">
+    <img src="https://img.shields.io/github/stars/ZimRem1/CrocodileBot?style=for-the-badge&logo=github&color=yellow" alt="Stars">
+  </a>
+  <a href="https://github.com/ZimRem1/CrocodileBot/network/members">
+    <img src="https://img.shields.io/github/forks/ZimRem1/CrocodileBot?style=for-the-badge&logo=github" alt="Forks">
+  </a>
+  <a href="https://github.com/ZimRem1/CrocodileBot/releases">
+    <img src="https://img.shields.io/github/v/release/ZimRem1/CrocodileBot?style=for-the-badge&logo=github&label=release" alt="Release">
+  </a>
+  <a href="https://t.me/CrocoGameRobot">
+    <img src="https://img.shields.io/badge/Telegram-Play%20Now-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
+  </a>
+</p>
 
 ---
 
