@@ -122,10 +122,6 @@ CrocodileBot/
 
 *The structure above is illustrative; adjust it to match the actual repository.*
 
-## 🤖 Try the Bot
-
-\<p align="center">   \<a href="[https://t.me/CrocoGameRobot](https://t.me/CrocoGameRobot)">     \<img src="[https://img.shields.io/badge/Play%20Now-Open%20in%20Telegram-2AABEE?style=for-the-badge&logo=telegram&logoColor=white](https://img.shields.io/badge/Play%20Now-Open%20in%20Telegram-2AABEE?style=for-the-badge\&logo=telegram\&logoColor=white)" alt="Play in Telegram"/>   \</a> \</p>
-
 **Start playing:** [@CrocoGameRobot](https://t.me/CrocoGameRobot)
 
 ## 👨‍💻 Author
